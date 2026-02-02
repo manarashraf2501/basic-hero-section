@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minio Studio</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Water+Brush&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Water+Brush&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  
+
+  <!-- nav bar -->
+   <nav class="navbar bg-white px-3 py-1 baloo-2-regular">
+  
+  <a class="navbar-brand" href="#">
+    <img src="css/img/logo.png" alt="logo" class="w-25 ">
+  </a>
+
+  <!-- HAMBURGER -->
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- NAV LINKS -->
+  <ul class="nav-links d-flex gap-4 ms-auto" id="navLinks">
+    <li><a href="#">home</a></li>
+    <li id="portfolio-link"><a href="#">portfolio</a></li>
+    <li id="split"><a href="#">services</a></li>
+    <li><a href="#">culture</a></li>
+    <li><a href="#">our blog</a></li>
+    <li><a href="#">contact us</a></li>
+  </ul>
+
+</nav>
+
+
+
+<!--hero section -->
+
+ <div class="bg-img">
+
+ <div class="overlay">
+  <h2 class="baloo-2-regular"> minio studio </h2>
+    <div class="content">
+  <p class="baloo-2-regular">we play it <span class="water-brush-regular">simpler</span>
+  </p>
+  <p class="baloo-2-regular"> mixing creativity with strategy</p>
+    <p class="baloo-2-regular"> tailored solutions for your business</p>
+        </div>
+   <form class="w-25">
+    <legend class="text-white baloo-2-regular baloo-2-regular text-white"> let's talk marketing</legend>
+  <div class="mb-3">
+    <label for="Email" class="form-label baloo-2-regular text-white">Email address</label>
+    <input type="email" class="form-control" id="Email" aria-describedby="emailHelp">
+     <div id="validation"></div>
+  </div>
+  <div class="mb-3">
+    <label for="companyName" class="form-label baloo-2-regular text-white">company/brand name</label>
+    <input type="text" class="form-control" id="companyName">
+  </div>
+  </div>
+  <button type="submit" class="btn  btn border-1">Submit</button>
+</form>     
+   <div id="service" class="rounded-3 b">
+    <ul>
+      <li>
+        <a href="#">advertising services</a>
+      </li>
+       <li>
+        <a href="#">strategic consultancy</a>
+      </li>
+       <li>
+        <a href="#">biometric</a>
+      </li>
+    </ul>
+
+</div>
+   <div id="portfolio" class="rounded-3 b">
+    <ul>
+      <li>
+        <a href="#">Award-winning campaigns</a>
+      </li>
+       <li>
+        <a href="#">Integrated campaigns</a>
+      </li>
+       <li>
+        <a href="#">Digital Campaigns</a>
+      </li>
+        <li>
+          <a href="#">Shopper Campaigns</a>
+        </li>
+        <li>
+          <a href="#">Design Projects</a>
+        </li>
+        <li>
+          <a href="#">Experiential Campaigns</a>
+        </li>
+
+    </ul>
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+    </div>
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    var serviceDiv = document.getElementById('service');     
+    var list = document.getElementById('split');
+    list.addEventListener('mouseenter', function() {
+        serviceDiv.style.display = 'block';
+    });
+    list.addEventListener('mouseleave', function() {
+        setTimeout(function() {
+            serviceDiv.style.display = 'none';
+        }, 2000); // Delay hiding the service div by 2 second
+    });
+
+    var portfolioDiv = document.getElementById('portfolio');     
+    var portfolioList = document.getElementById('portfolio-link');
+    portfolioList.addEventListener('mouseenter', function() {
+        portfolioDiv.style.display = 'block';
+    });
+    portfolioList.addEventListener('mouseleave', function() {
+        setTimeout(function() {
+            portfolioDiv.style.display = 'none';
+        }, 2000); // Delay hiding the portfolio div by 2 second
+    });
+
+    function isMobile() {
+    return window.innerWidth <= 570;
+  }
+
+// validation
+  var validationMessage = document.getElementById("validation");
+var emailInput = document.getElementById("Email");
+
+const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+emailInput.addEventListener("blur", function () {
+    if (!regex.test(emailInput.value)) {
+      validationMessage.textContent = "Please enter a valid email address.";
+      validationMessage.style.display = "block";
+    } else {
+      validationMessage.textContent = "";
+      validationMessage.style.display = "none";
+    }
+  });
+
+
+
+  // SERVICES - mobile click
+  list.addEventListener("click", function (e) {
+    if (isMobile()) {
+      e.preventDefault();
+      serviceDiv.style.display =
+        serviceDiv.style.display === "block" ? "none" : "block";
+    }
+  });
+
+  // PORTFOLIO - mobile click
+  portfolioList.addEventListener("click", function (e) {
+    if (isMobile()) {
+      e.preventDefault();
+      portfolioDiv.style.display =
+        portfolioDiv.style.display === "block" ? "none" : "block";
+    }
+  });
+  // hamburgerbutton
+ const hamburger = document.getElementById("hamburger");
+  const navLinks = document.getElementById("navLinks");
+
+  hamburger.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+  });
+    </script>
+</body>
+</html>
